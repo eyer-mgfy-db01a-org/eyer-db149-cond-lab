@@ -1,0 +1,13 @@
+queue_rules:
+  - name: db149label
+    queue_conditions:
+      - base=main
+      - label=db149-entry
+    merge_conditions:
+      - check-success=db149-gate
+  - name: db149check
+    queue_conditions:
+      - base=main
+      - check-success=db149-entrychk
+    merge_conditions:
+      - check-success=db149-gate
